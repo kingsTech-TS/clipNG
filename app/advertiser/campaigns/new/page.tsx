@@ -98,7 +98,7 @@ export default function NewCampaignPage() {
           </li>
         ))}
       </ol>
-      <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card className="overflow-hidden">
           <h2 className="mb-5 text-2xl font-extrabold">{STEPS[step]}</h2>
           {formError && <p role="alert" className="mb-4 rounded-[18px] bg-coral-500 px-4 py-3 text-sm font-semibold text-navy-900">{formError}</p>}

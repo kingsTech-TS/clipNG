@@ -49,7 +49,7 @@ export default function WithdrawPage() {
         <Card className="mx-auto flex max-w-lg flex-col gap-5">
           <div>
             <p className="text-sm font-semibold opacity-70">Available</p>
-            <p className="text-5xl font-extrabold tracking-tight">{formatNaira(available)}</p>
+            <p className="text-4xl font-extrabold sm:text-5xl tracking-tight">{formatNaira(available)}</p>
           </div>
           <Field label="Amount to withdraw" error={tooMuch ? "That's more than your available balance." : undefined}>
             {(p) => <MoneyInput {...p} valueKobo={amount} onChangeKobo={setAmount} />}

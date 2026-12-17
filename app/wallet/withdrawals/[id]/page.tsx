@@ -42,10 +42,10 @@ export default function WithdrawalPage() {
     <>
       <PageHeader title="Withdrawal" back={{ href: "/wallet", label: "Wallet" }} />
       <Card className="mx-auto flex max-w-lg flex-col gap-5">
-        <div className="flex items-start justify-between">
-          <div>
+        <div className="flex flex-wrap-reverse items-start justify-between gap-3">
+          <div className="min-w-0">
             <p className="text-sm font-semibold opacity-70">You receive</p>
-            <p className="text-5xl font-extrabold tracking-tight">{formatNaira(w.net_amount)}</p>
+            <p className="text-4xl font-extrabold tracking-tight sm:text-5xl">{formatNaira(w.net_amount)}</p>
           </div>
           <StatusBadge kind="withdrawal" value={w.status} />
         </div>

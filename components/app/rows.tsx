@@ -82,11 +82,12 @@ export function LoadMore({ hasNext, loading, onClick }: { hasNext: boolean | und
 /** Two-column definition list used on detail pages. */
 export function Facts({ items, className }: { items: [string, ReactNode][]; className?: string }) {
   return (
-    <dl className={cn("grid grid-cols-2 gap-3", className)}>
+    // Two tiles per row when they fit, one when the screen is too narrow for full naira amounts.
+    <dl className={cn("grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-3", className)}>
       {items.map(([k, v]) => (
-        <div key={k} className="rounded-[20px] bg-navy-900/[0.06] p-4">
+        <div key={k} className="min-w-0 rounded-[20px] bg-navy-900/[0.06] p-3.5 sm:p-4">
           <dt className="text-xs font-semibold opacity-60">{k}</dt>
-          <dd className="mt-1 font-extrabold">{v}</dd>
+          <dd className="tabular mt-1 text-sm font-extrabold sm:text-base">{v}</dd>
         </div>
       ))}
     </dl>

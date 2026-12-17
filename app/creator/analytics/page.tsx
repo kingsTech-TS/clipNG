@@ -24,7 +24,7 @@ export default function CreatorAnalyticsPage() {
       <PageHeader title="Analytics" subtitle="Verified views and earnings for the period you pick." />
       <Tabs value={preset} onChange={setPreset} items={RANGE_PRESETS} className="mb-5" />
       {isPending ? (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Skeleton className="h-72 rounded-[28px]" />
           <Skeleton className="h-72 rounded-[28px]" />
         </div>
@@ -33,7 +33,7 @@ export default function CreatorAnalyticsPage() {
       ) : (
         <>
           {/* Views and earnings use different units, so two charts (never a dual axis). */}
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <SectionHeader title="Verified views" />
               <TrendChart data={data.views_over_time} label="Verified views" format={formatCount} />
@@ -43,7 +43,7 @@ export default function CreatorAnalyticsPage() {
               <TrendChart data={data.earnings_over_time} label="Earnings" format={formatNairaCompact} />
             </Card>
           </div>
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_2fr]">
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <Card className="flex flex-col items-center justify-center gap-3 text-center">
               <p className="text-sm font-semibold opacity-70">Approval rate</p>
               {data.approval_rate == null ? (
@@ -105,7 +105,7 @@ export default function CreatorAnalyticsPage() {
             <ol className="flex flex-col gap-2">
               {data.top_content.map((t, i) => (
                 <li key={t.id}>
-                  <Link href={`/creator/submissions/${t.id}`} className={`flex items-center gap-3 rounded-full py-2 pl-2 pr-5 ${i === 0 ? "bg-coral-500 text-navy-900" : "bg-cream-100 text-navy-900"}`}>
+                  <Link href={`/creator/submissions/${t.id}`} className={`flex items-center gap-3 rounded-full py-2 pl-2 pr-5 ${i === 0 ?"bg-coral-500 text-navy-900" : "bg-cream-100 text-navy-900"}`}>
                     <span className="flex size-10 items-center justify-center rounded-full bg-navy-900 text-sm font-extrabold text-cream-100">{i + 1}</span>
                     <PlatformIcon platform={t.platform} size={18} />
                     <span className="min-w-0 flex-1 truncate font-semibold">{t.post_url.replace(/^https?:\/\/(www\.)?/, "")}</span>

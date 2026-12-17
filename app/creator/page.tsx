@@ -22,7 +22,7 @@ export default function CreatorHome() {
     <>
       <PageHeader title="Your earnings" subtitle="Money moves to available once views are verified and the holding period ends." action={<ButtonLink href="/explore" icon={<ArrowUpRightIcon size={16} />}>Find campaigns</ButtonLink>} />
 
-      <div className="grid gap-4 md:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
         <StatCard
           big
           tone="coral"
@@ -53,7 +53,7 @@ export default function CreatorHome() {
         )}
       </Card>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section>
           <SectionHeader title="Recent submissions" action={<ButtonLink href="/creator/submissions" variant="ghost" size="sm">See all</ButtonLink>} />
           {data.recent_submissions.length ? (
@@ -85,9 +85,9 @@ export default function CreatorHome() {
 
 function DashboardSkeleton() {
   return (
-    <div className="grid gap-4" aria-busy="true" aria-label="Loading dashboard">
+    <div className="grid grid-cols-1 gap-4" aria-busy="true" aria-label="Loading dashboard">
       <Skeleton className="h-12 w-64" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Skeleton className="h-64 rounded-[28px]" />
         <Skeleton className="h-64 rounded-[28px]" />
       </div>

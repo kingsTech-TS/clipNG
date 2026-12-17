@@ -57,7 +57,7 @@ export default function TopUpPage() {
                 type="button"
                 onClick={() => setAmount(k)}
                 aria-pressed={amount === k}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${amount === k ? "bg-navy-900 text-cream-100" : "bg-navy-900/[0.07] hover:bg-navy-900/[0.12]"}`}
+                className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${amount === k ?"bg-navy-900 text-cream-100" : "bg-navy-900/[0.07] hover:bg-navy-900/[0.12]"}`}
               >
                 {formatNairaWhole(k)}
               </button>

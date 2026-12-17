@@ -43,7 +43,7 @@ export function HowItWorks() {
           ]}
         />
       </div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {STEPS[audience].map((step, i) => (
             <motion.div
@@ -52,7 +52,7 @@ export function HowItWorks() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className={`flex flex-col gap-6 rounded-[28px] p-6 ${i === 3 ? "bg-coral-500 text-navy-900" : i % 2 ? "bg-cream-200 text-navy-900" : "bg-cream-100 text-navy-900"}`}
+              className={`flex flex-col gap-6 rounded-[28px] p-6 ${i === 3 ?"bg-coral-500 text-navy-900" : i % 2 ? "bg-cream-200 text-navy-900" : "bg-cream-100 text-navy-900"}`}
             >
               <span className="flex size-12 items-center justify-center rounded-full bg-navy-900 text-lg font-extrabold text-cream-100">{i + 1}</span>
               <div>

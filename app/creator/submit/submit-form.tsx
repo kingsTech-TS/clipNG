@@ -54,7 +54,7 @@ export function SubmitForm() {
   return (
     <>
       <PageHeader title="Submit a post" subtitle="Paste the public link to your post. We verify views automatically and pay per 1,000." back={{ href: "/creator/campaigns", label: "My campaigns" }} />
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
           <form
             className="flex flex-col gap-5"
@@ -150,7 +150,7 @@ export function SubmitForm() {
         {campaign && (
           <Card tone="coral" className="self-start">
             <p className="text-sm font-semibold opacity-70">You earn</p>
-            <p className="mt-1 text-5xl font-extrabold tracking-tight">{formatNairaWhole(campaign.payout_per_1000_views)}</p>
+            <p className="mt-1 text-4xl font-extrabold sm:text-5xl tracking-tight">{formatNairaWhole(campaign.payout_per_1000_views)}</p>
             <p className="text-sm font-semibold opacity-70">per 1,000 verified views</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {campaign.target_platforms.map((p) => (

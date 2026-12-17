@@ -40,6 +40,8 @@ html {
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  /* Long URLs, handles and emails wrap instead of pushing the layout wider than the screen. */
+  overflow-wrap: break-word;
 }
 
 /* Numbers never jitter while counting. */

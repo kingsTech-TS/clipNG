@@ -11,7 +11,7 @@ import { Avatar } from "@/components/ui/brand";
 import { Button } from "@/components/ui/button";
 import { Card, SectionHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/feedback";
-import { Field, Input, PasswordChecklist, Select, Textarea } from "@/components/ui/form";
+import { Field, Input, PasswordChecklist, PasswordInput, Select, Textarea } from "@/components/ui/form";
 import { ArrowRightIcon, LogoutIcon } from "@/components/ui/icons";
 import { Tabs } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/toast";
@@ -39,7 +39,7 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Settings" />
       <Tabs value={tab} onChange={setTab} items={items} className="mb-5" />
-      <div className="grid max-w-3xl gap-4">
+      <div className="grid grid-cols-1 max-w-3xl gap-4">
         {tab === "profile" && (
           <>
             <Profile user={user} />
@@ -105,7 +105,7 @@ function Profile({ user }: { user: User }) {
         <Field label="Phone number" error={errors.phone_number}>
           {(p) => <Input {...p} type="tel" autoComplete="tel" maxLength={20} placeholder="+234…" value={phone} onChange={(e) => setPhone(e.target.value)} />}
         </Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <ReadOnly label="Email" value={user.email} badge={user.email_verified ? <Badge tone="success">Verified</Badge> : <Link href={`/verify-email?email=${encodeURIComponent(user.email)}`}><Badge tone="warning">Verify</Badge></Link>} />
           <ReadOnly label="Username" value={`@${user.username}`} />
         </div>
@@ -163,7 +163,7 @@ function CreatorDetailsForm({ profile }: { profile: CreatorProfile }) {
         <Field label="Bio" error={errors.bio}>
           {(p) => <Textarea {...p} rows={3} maxLength={1000} value={bio} onChange={(e) => setBio(e.target.value)} placeholder="What you make and who watches it" />}
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Country" error={errors.country}>
             {(p) => <Input {...p} maxLength={60} value={country} onChange={(e) => setCountry(e.target.value)} />}
           </Field>
@@ -224,7 +224,7 @@ function BusinessForm({ profile }: { profile: AdvertiserProfile }) {
             set(await api<AdvertiserProfile>("/advertisers/profile", { method: "PATCH", body }));
           }, "Business details saved")}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Company name" error={errors.company_name}>{(p) => <Input {...p} maxLength={150} {...bind("company_name")} />}</Field>
             <Field label="Industry" error={errors.industry}>{(p) => <Input {...p} maxLength={80} {...bind("industry")} />}</Field>
             <Field label="Business email" error={errors.business_email}>{(p) => <Input {...p} type="email" {...bind("business_email")} />}</Field>
@@ -298,14 +298,14 @@ function Security() {
           }, "Password changed. Other devices have been signed out.")}
         >
           <Field label="Current password" error={errors.current_password}>
-            {(p) => <Input {...p} type="password" autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} />}
+            {(p) => <PasswordInput {...p} autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} />}
           </Field>
           <Field label="New password" error={errors.new_password}>
-            {(p) => <Input {...p} type="password" autoComplete="new-password" required value={next} onChange={(e) => setNext(e.target.value)} />}
+            {(p) => <PasswordInput {...p} autoComplete="new-password" required value={next} onChange={(e) => setNext(e.target.value)} />}
           </Field>
           <PasswordChecklist password={next} />
           <Field label="Confirm new password" error={errors.confirm_password ?? (confirm && confirm !== next ? "Passwords don't match" : undefined)}>
-            {(p) => <Input {...p} type="password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
+            {(p) => <PasswordInput {...p} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
           </Field>
           <Button type="submit" variant="dark" loading={busy} disabled={!current || !next || next !== confirm} className="self-start">
             Change password

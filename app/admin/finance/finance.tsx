@@ -88,7 +88,7 @@ function Reports() {
     <>
       <Tabs value={preset} onChange={setPreset} items={RANGE_PRESETS} size="sm" className="mb-4" />
       {q.isPending ? <Skeleton className="h-80 rounded-[28px]" /> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card className="lg:col-span-2">
             <SectionHeader title={`Revenue · ${formatNaira(q.data.revenue.total)}`} />
             <TrendChart data={q.data.revenue.daily} label="Revenue" format={formatNairaCompact} />
@@ -114,9 +114,9 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="text-xs opacity-60"><tr>{head.map((h, i) => <th key={h} className={`py-2 pr-3 font-semibold ${i === head.length - 1 ? "text-right" : ""}`}>{h}</th>)}</tr></thead>
+        <thead className="text-xs opacity-60"><tr>{head.map((h, i) => <th key={h} className={`py-2 pr-3 font-semibold ${i === head.length - 1 ?"text-right" : ""}`}>{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-navy-900/[0.08]">
-          {rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={`tabular py-2.5 pr-3 ${j === r.length - 1 ? "text-right font-bold" : ""}`}>{c}</td>)}</tr>)}
+          {rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={`tabular py-2.5 pr-3 ${j === r.length - 1 ?"text-right font-bold" : ""}`}>{c}</td>)}</tr>)}
         </tbody>
       </table>
     </div>
@@ -170,7 +170,7 @@ function Settings() {
   return (
     <Card className="max-w-2xl">
       {!superAdmin && <p className="mb-4 rounded-[16px] bg-navy-900/[0.06] p-3 text-sm">Only a super admin can change these.</p>}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {INT_FIELDS.map(([k, label]) => (
           <Field key={k} label={label}>
             {(p) => <Input {...p} inputMode="numeric" disabled={!superAdmin} value={String(value[k] ?? "")} onChange={(e) => setEdit((s) => ({ ...s, [k]: Number(e.target.value.replace(/\D/g, "") || 0) }))} />}

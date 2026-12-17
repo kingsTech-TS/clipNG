@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { koboToInput, toKobo } from "@/lib/money";
+import { EyeIcon, EyeOffIcon } from "./icons";
 
 const fieldBase =
   "w-full rounded-[18px] bg-cream-50 px-4 text-[15px] text-navy-900 placeholder:text-navy-500 ring-1 ring-navy-900/10 transition-shadow focus:outline-none focus:ring-2 focus:ring-coral-500 disabled:opacity-60 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-coral-700";
@@ -38,6 +39,34 @@ export function Field({ label, error, hint, children, className, labelClassName 
 
 export function Input({ className, ...rest }: ComponentProps<"input">) {
   return <input className={cn(fieldBase, "h-12", className)} {...rest} />;
+}
+
+/** Password field with a show/hide toggle. The toggle keeps focus in the form and is announced to screen readers. */
+export function PasswordInput({ className, ...rest }: Omit<ComponentProps<"input">, "type">) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="relative">
+      <input
+        type={visible ? "text" : "password"}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        className={cn(fieldBase, "h-12 pr-12", className)}
+        {...rest}
+      />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        aria-label={visible ? "Hide password" : "Show password"}
+        aria-pressed={visible}
+        title={visible ? "Hide password" : "Show password"}
+        disabled={rest.disabled}
+        className="absolute right-1.5 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full text-navy-500 transition-colors hover:bg-navy-900/[0.06] hover:text-navy-900 disabled:opacity-50"
+      >
+        {visible ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+      </button>
+    </div>
+  );
 }
 
 export function Textarea({ className, ...rest }: ComponentProps<"textarea">) {

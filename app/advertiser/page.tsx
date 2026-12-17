@@ -18,7 +18,7 @@ export default function AdvertiserHome() {
 
   if (isPending)
     return (
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Skeleton className="h-60 rounded-[28px]" />
         <Skeleton className="h-60 rounded-[28px]" />
       </div>
@@ -30,7 +30,7 @@ export default function AdvertiserHome() {
   return (
     <>
       <PageHeader title="Your campaigns at a glance" subtitle="You only pay for views we verify." action={<ButtonLink href="/advertiser/campaigns/new" icon={<PlusIcon size={16} />}>New campaign</ButtonLink>} />
-      <div className="grid gap-4 md:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
         <StatCard
           big
           tone="coral"
@@ -58,7 +58,7 @@ export default function AdvertiserHome() {
         <StatCard index={3} tone="sand" className="md:col-span-2" label="Wallet" value={data.wallet_balance} format="naira" icon={<WalletIcon size={18} />} action={<ButtonLink href="/wallet/top-up" variant="dark" size="sm" className="self-start">Add money</ButtonLink>} />
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section>
           <SectionHeader title="Campaigns" action={<ButtonLink href="/advertiser/campaigns" variant="ghost" size="sm">See all</ButtonLink>} />
           {data.campaign_performance.length === 0 ? (

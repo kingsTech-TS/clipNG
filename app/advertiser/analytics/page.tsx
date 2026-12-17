@@ -27,14 +27,14 @@ export default function AdvertiserAnalyticsPage() {
         <ErrorState error={error} onRetry={() => refetch()} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard tone="coral" label="Cost per 1,000 views" value={data.cost_per_1000_views ?? 0} format="naira" hint={data.cost_per_1000_views == null ? "No verified views yet" : undefined} />
             <StatCard index={1} label="Verified views" value={data.total_views} format="count" />
             <StatCard index={2} label="Spent" value={data.total_spent} format="naira" />
             <StatCard index={3} tone="sand" label="Creators taking part" value={data.creator_participation} />
           </div>
           {/* Two charts on purpose: views and naira don't share an axis. */}
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <SectionHeader title="Verified views" />
               <TrendChart data={data.views_over_time} label="Verified views" format={formatCount} />

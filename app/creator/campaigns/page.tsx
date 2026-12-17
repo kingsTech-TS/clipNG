@@ -29,7 +29,7 @@ export default function CreatorCampaigns() {
       <PageHeader title="My campaigns" subtitle="Campaigns you've joined or asked to join." action={<ButtonLink href="/explore">Find more</ButtonLink>} />
       <Tabs value={tab} onChange={setTab} items={TABS} className="mb-5" />
       {isPending ? (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-36 rounded-[28px]" />
           ))}
@@ -44,7 +44,7 @@ export default function CreatorCampaigns() {
           action={tab === "approved" ? <ButtonLink href="/explore">Explore campaigns</ButtonLink> : undefined}
         />
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {data.items.map((a) => {
             const c = a.campaign;
             return (

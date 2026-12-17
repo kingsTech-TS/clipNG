@@ -26,7 +26,7 @@ export function Bento() {
       <h2 id="bento-title" className="mt-2 max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">
         Real views. Real naira. Nothing hidden.
       </h2>
-      <div className="mt-10 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
+      <div className="mt-10 grid grid-cols-1 auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
         <motion.div {...reveal} className="relative overflow-hidden rounded-[28px] bg-cream-100 p-6 text-navy-900 md:col-span-4">
           <ShieldIcon size={28} />
           <h3 className="mt-4 text-2xl font-extrabold">Verified views only</h3>
@@ -41,7 +41,7 @@ export function Bento() {
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.015, duration: 0.3 }}
-                className={`h-8 flex-1 origin-bottom rounded-full ${i === 23 ? "bg-coral-700" : "bg-navy-900"}`}
+                className={`h-8 flex-1 origin-bottom rounded-full ${i === 23 ?"bg-coral-700" : "bg-navy-900"}`}
               />
             ))}
           </div>

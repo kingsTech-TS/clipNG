@@ -64,7 +64,7 @@ export default function AdminUserDetail() {
   return (
     <>
       <PageHeader title={u.full_name} subtitle={`${u.email} · @${u.username}`} back={{ href: "/admin/users", label: "Users" }} />
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="flex flex-col gap-4">
           <Card className="flex flex-col gap-4">
             <div className="flex items-center gap-3">

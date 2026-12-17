@@ -64,7 +64,7 @@ export function AppShell({ children, allow }: { children: ReactNode; allow: stri
   const dock = nav.filter((n) => n.dock).slice(0, 5);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_1fr]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       {/* Desktop rail */}
       <aside className="sticky top-0 hidden h-dvh flex-col gap-6 border-r border-white/[0.06] px-4 py-6 lg:flex">
         <Link href={homeFor(user.role)} className="px-3">
@@ -163,11 +163,11 @@ function VerifyEmailBanner({ email }: { email: string }) {
 
 export function ShellSkeleton() {
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_1fr]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <div className="hidden lg:block" />
       <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 sm:px-6 lg:px-8" aria-busy="true" aria-label="Loading">
         <Skeleton className="h-12 w-48 rounded-full" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Skeleton className="h-44" />
           <Skeleton className="h-44" />
           <Skeleton className="h-44" />

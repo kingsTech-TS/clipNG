@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, Input, Textarea } from "@/components/ui/form";
+import { Field, PasswordInput, Textarea } from "@/components/ui/form";
 import { Modal } from "@/components/ui/modal";
 import { ApiError, errorMessage } from "@/lib/api/errors";
 
@@ -85,7 +85,7 @@ export function ActionModal({
         )}
         {requirePassword && (
           <Field label="Your password" hint="Required for this action. Sent once, never stored.">
-            {(p) => <Input {...p} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
+            {(p) => <PasswordInput {...p} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
           </Field>
         )}
         {error && (

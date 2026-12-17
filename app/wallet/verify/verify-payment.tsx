@@ -71,7 +71,7 @@ export function VerifyPayment() {
   return (
     <Card tone={success ? "coral" : "cream"} className="mx-auto max-w-md text-center">
       <p className="text-sm font-semibold opacity-70">{success ? "Payment confirmed" : failed ? "Payment didn't go through" : "Still waiting for Paystack"}</p>
-      {d.amount != null && <p className="mt-2 text-5xl font-extrabold tracking-tight">{formatNaira(d.amount)}</p>}
+      {d.amount != null && <p className="mt-2 text-4xl font-extrabold sm:text-5xl tracking-tight">{formatNaira(d.amount)}</p>}
       <p className="mt-3 text-sm opacity-75">
         {success
           ? "Your wallet has been credited."

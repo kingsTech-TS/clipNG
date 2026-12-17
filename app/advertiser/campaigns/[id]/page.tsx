@@ -108,7 +108,7 @@ function Overview({ c }: { c: Campaign }) {
   };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-4">
         {(c.status === "rejected" || c.rejection_reason) && (
           <Card tone="sand">
@@ -117,7 +117,7 @@ function Overview({ c }: { c: Campaign }) {
             <p className="mt-2 text-xs opacity-60">Edit the campaign, then submit it for review again.</p>
           </Card>
         )}
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <StatCard tone="coral" label="Verified views" value={c.stats.total_verified_views} format="count" />
           <StatCard index={1} label="Creators" value={c.stats.creators_count} hint={`${formatInt(c.stats.applications_count)} applied`} />
           <StatCard index={2} label="Posts approved" value={c.stats.approved_submissions} hint={`of ${formatInt(c.stats.submissions_count)} submitted`} />
@@ -399,13 +399,13 @@ function Analytics({ c }: { c: Campaign }) {
         <ErrorState error={error} onRetry={() => refetch()} />
       ) : (
         <>
-          <div className="mb-4 grid gap-4 sm:grid-cols-3">
+          <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <StatCard tone="coral" label="Cost per 1,000 views" value={data.totals.cost_per_1000_views ?? 0} format="naira" hint={data.totals.cost_per_1000_views == null ? "No verified views yet" : undefined} />
             <StatCard index={1} label="Views" value={data.totals.views} format="count" />
             <StatCard index={2} label="Spent" value={data.totals.spent} format="naira" />
           </div>
           {/* Views and spend have different units: two charts, never a dual axis. */}
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <SectionHeader title="Verified views" />
               <TrendChart data={data.views_over_time} label="Verified views" format={formatCount} />

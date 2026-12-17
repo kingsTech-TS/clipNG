@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, Input, PasswordChecklist } from "@/components/ui/form";
+import { Field, Input, PasswordChecklist, PasswordInput } from "@/components/ui/form";
 import { CheckIcon } from "@/components/ui/icons";
 import { api } from "@/lib/api/client";
 import { ApiError, errorMessage } from "@/lib/api/errors";
@@ -97,7 +97,7 @@ export function SignupForm() {
           {(p) => <Input {...p} autoComplete="organization" maxLength={150} value={form.company_name} onChange={set("company_name")} />}
         </Field>
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Email" error={fieldErrors.email}>
           {(p) => <Input {...p} type="email" autoComplete="email" required value={form.email} onChange={set("email")} />}
         </Field>
@@ -106,11 +106,11 @@ export function SignupForm() {
         </Field>
       </div>
       <Field label="Password" error={fieldErrors.password}>
-        {(p) => <Input {...p} type="password" autoComplete="new-password" required value={form.password} onChange={set("password")} />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" required value={form.password} onChange={set("password")} />}
       </Field>
       <PasswordChecklist password={form.password} />
       <Field label="Confirm password" error={fieldErrors.confirm_password ?? (form.confirm_password && form.confirm_password !== form.password ? "Passwords don't match" : undefined)}>
-        {(p) => <Input {...p} type="password" autoComplete="new-password" required value={form.confirm_password} onChange={set("confirm_password")} />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" required value={form.confirm_password} onChange={set("confirm_password")} />}
       </Field>
       <Button type="submit" size="lg" loading={busy} disabled={form.password !== form.confirm_password}>
         Create account

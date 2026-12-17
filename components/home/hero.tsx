@@ -77,11 +77,11 @@ export function Hero() {
       )}
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-navy-900" />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1.1fr_1fr]">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-14 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-navy-950/60 px-4 py-2 text-sm font-semibold ring-1 ring-white/10 backdrop-blur">
+          {/* <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-navy-950/60 px-4 py-2 text-sm font-semibold ring-1 ring-white/10 backdrop-blur">
             <span className="size-2 rounded-full bg-coral-500" aria-hidden="true" /> Paid in naira, straight to your bank
-          </p>
+          </p> */}
           <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
             <BlurText text="Post. Get views." trigger="load" animateBy="words" delay={90} className="justify-start" />
             <BlurText text="Get paid." trigger="load" animateBy="words" delay={90} className="justify-start text-coral-500" />
@@ -115,7 +115,7 @@ export function Hero() {
                     initial={{ height: 6 }}
                     animate={{ height: h }}
                     transition={{ delay: 0.6 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`w-full rounded-full ${i === 5 ? "bg-coral-700" : "bg-navy-900"}`}
+                    className={`w-full rounded-full ${i === 5 ?"bg-coral-700" : "bg-navy-900"}`}
                   />
                 ))}
               </div>
@@ -146,7 +146,7 @@ export function Hero() {
                 ["#3", "Zainab K.", "201K"],
               ].map(([rank, name, views], i) => (
                 <div key={rank} className="mb-1.5 flex items-center gap-3 rounded-full bg-white/[0.06] p-1.5 pr-4 last:mb-0">
-                  <span className={`flex size-8 items-center justify-center rounded-full text-xs font-extrabold ${i === 0 ? "bg-coral-500 text-navy-900" : "bg-cream-100 text-navy-900"}`}>{rank}</span>
+                  <span className={`flex size-8 items-center justify-center rounded-full text-xs font-extrabold ${i === 0 ?"bg-coral-500 text-navy-900" : "bg-cream-100 text-navy-900"}`}>{rank}</span>
                   <span className="flex-1 text-sm font-semibold">{name}</span>
                   <span className="text-sm font-bold tabular opacity-80">{views}</span>
                 </div>

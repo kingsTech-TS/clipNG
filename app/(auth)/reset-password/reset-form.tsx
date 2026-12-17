@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Field, Input, PasswordChecklist } from "@/components/ui/form";
+import { Field, PasswordChecklist, PasswordInput } from "@/components/ui/form";
 import { api } from "@/lib/api/client";
 import { ApiError, errorMessage } from "@/lib/api/errors";
 
@@ -72,11 +72,11 @@ export function ResetForm() {
         </p>
       )}
       <Field label="New password" error={fieldErrors.new_password}>
-        {(p) => <Input {...p} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
       </Field>
       <PasswordChecklist password={password} />
       <Field label="Confirm new password" error={fieldErrors.confirm_password ?? (confirm && confirm !== password ? "Passwords don't match" : undefined)}>
-        {(p) => <Input {...p} type="password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
+        {(p) => <PasswordInput {...p} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
       </Field>
       <Button type="submit" size="lg" loading={busy} disabled={password !== confirm}>
         Save new password

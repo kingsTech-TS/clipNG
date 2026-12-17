@@ -35,7 +35,7 @@ export function NotificationList({ items, onOpen }: { items: Notification[]; onO
             onClick={() => onOpen(n)}
             className="flex w-full items-start gap-3 rounded-[20px] bg-navy-900/[0.05] p-3 text-left transition-colors hover:bg-navy-900/10"
           >
-            <span aria-hidden="true" className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? "bg-transparent" : "bg-coral-500"}`} />
+            <span aria-hidden="true" className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ?"bg-transparent" : "bg-coral-500"}`} />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-bold">{n.title}</span>
               <span className="block text-sm opacity-75">{n.body}</span>

@@ -33,7 +33,7 @@ export default function AdvertiserCampaigns() {
       <PageHeader title="Campaigns" action={<ButtonLink href="/advertiser/campaigns/new" icon={<PlusIcon size={16} />}>New campaign</ButtonLink>} />
       <Tabs value={tab} onChange={setTab} items={TABS} className="mb-5" />
       {isPending ? (
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <Skeleton key={i} className="h-56 rounded-[28px]" />
           ))}
@@ -43,7 +43,7 @@ export default function AdvertiserCampaigns() {
       ) : data.items.length === 0 ? (
         <EmptyState className="bg-navy-800" title="No campaigns here" action={tab === "all" ? <ButtonLink href="/advertiser/campaigns/new">Create a campaign</ButtonLink> : undefined} />
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {data.items.map((c) => {
             const share = c.budget ? c.spent_amount / c.budget : 0;
             return (

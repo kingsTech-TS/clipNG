@@ -24,7 +24,7 @@ export default function EarningsPage() {
   return (
     <>
       <PageHeader title="Earnings" subtitle="Each line is a batch of newly verified views. Money waits in pending for the holding period, then becomes available." back={{ href: "/wallet", label: "Wallet" }} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard tone="coral" label="Total earned" value={s.total_earned} format="naira" />
         <StatCard index={1} label="Available" value={s.available_balance} format="naira" />
         <StatCard index={2} tone="sand" label="Pending" value={s.pending_balance} format="naira" />

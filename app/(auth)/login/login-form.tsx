@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/form";
+import { Field, Input, PasswordInput } from "@/components/ui/form";
 import { ApiError, errorMessage } from "@/lib/api/errors";
 import { homeFor, useAuth } from "@/lib/auth/auth-provider";
 
@@ -50,7 +50,7 @@ export function LoginForm() {
         {(p) => <Input {...p} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
       </Field>
       <Field label="Password" error={fieldErrors.password}>
-        {(p) => <Input {...p} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
+        {(p) => <PasswordInput {...p} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
       </Field>
       <div className="flex justify-end">
         <Link href="/forgot-password" className="text-sm font-semibold text-cream-100/70 hover:text-cream-100">

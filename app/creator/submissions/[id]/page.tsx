@@ -44,7 +44,7 @@ export default function SubmissionDetailPage() {
     <>
       <PageHeader
         title="Submission"
-        subtitle={<span className="inline-flex items-center gap-2"><PlatformIcon platform={s.platform} size={16} /> {s.post_url.replace(/^https?:\/\/(www\.)?/, "")}</span>}
+        subtitle={<span className="flex min-w-0 items-center gap-2"><PlatformIcon platform={s.platform} size={16} className="shrink-0" /> <span className="min-w-0 break-all">{s.post_url.replace(/^https?:\/\/(www\.)?/, "")}</span></span>}
         back={{ href: "/creator/submissions", label: "Submissions" }}
         action={
           <a href={s.post_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-cream-100 px-5 text-sm font-bold text-navy-900">
@@ -52,14 +52,14 @@ export default function SubmissionDetailPage() {
           </a>
         }
       />
-      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <Card tone="coral">
             <div className="flex items-start justify-between gap-3">
               <p className="text-sm font-semibold opacity-70">Verified views</p>
               <StatusBadge kind="submission" value={s.status} className="bg-navy-900 text-cream-100" />
             </div>
-            <p className="mt-2 text-6xl font-extrabold tracking-tight tabular">{formatInt(s.verified_views)}</p>
+            <p className="mt-2 text-5xl font-extrabold sm:text-6xl tracking-tight tabular">{formatInt(s.verified_views)}</p>
             <p className="mt-1 text-sm font-semibold opacity-70">
               {formatInt(s.eligible_views)} eligible · {formatNaira(s.settled_amount_gross)} settled so far
             </p>
@@ -132,7 +132,7 @@ export default function SubmissionDetailPage() {
               <ol className="relative ml-2 border-l-2 border-navy-900/10">
                 {history.map((h, i) => (
                   <li key={i} className="relative pb-4 pl-5 last:pb-0">
-                    <span aria-hidden="true" className={`absolute -left-[7px] top-1 size-3 rounded-full ${i === 0 ? "bg-coral-500" : "bg-navy-900/30"}`} />
+                    <span aria-hidden="true" className={`absolute -left-[7px] top-1 size-3 rounded-full ${i === 0 ?"bg-coral-500" : "bg-navy-900/30"}`} />
                     <p className="text-sm font-bold">{humanize(h.action ?? h.status ?? "update")}</p>
                     <p className="text-xs opacity-60">{formatDateTime(h.at ?? h.created_at)}</p>
                     {(h.notes || h.reason) && <p className="mt-1 text-sm opacity-80">{h.notes ?? h.reason}</p>}

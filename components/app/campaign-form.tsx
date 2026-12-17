@@ -278,7 +278,7 @@ export function CampaignStep({
           </Field>
           {!locked && <Slider label="Payout per 1,000 views" min={5_000} max={500_000} step={5_000} value={draft.payout_per_1000_views ?? 5_000} onChange={(v) => set({ payout_per_1000_views: v })} format={formatNairaWhole} />}
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Minimum views to qualify" error={errors.minimum_views}>
             {(p) => <Input {...p} disabled={locked} inputMode="numeric" value={draft.minimum_views} onChange={(e) => set({ minimum_views: e.target.value.replace(/\D/g, "") })} />}
           </Field>
@@ -297,7 +297,7 @@ export function CampaignStep({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Starts" error={errors.start_date} hint={startLocked ? "Can't change once the campaign is live" : undefined}>
           {(p) => <Input {...p} type="datetime-local" disabled={startLocked} value={draft.start_date} onChange={(e) => set({ start_date: e.target.value })} />}
         </Field>
@@ -324,7 +324,7 @@ export function CampaignPreview({ draft }: { draft: CampaignDraft }) {
       </div>
       <p className="line-clamp-2 text-xl font-extrabold">{draft.title || "Your campaign title"}</p>
       <div>
-        <p className="text-5xl font-extrabold tracking-tight">{draft.payout_per_1000_views ? formatNairaWhole(draft.payout_per_1000_views) : "₦—"}</p>
+        <p className="text-4xl font-extrabold sm:text-5xl tracking-tight">{draft.payout_per_1000_views ? formatNairaWhole(draft.payout_per_1000_views) : "₦—"}</p>
         <p className="text-sm font-semibold opacity-70">per 1,000 views</p>
       </div>
       <div className="flex flex-wrap gap-1.5">

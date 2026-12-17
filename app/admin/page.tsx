@@ -25,12 +25,12 @@ export default function AdminOverview() {
   return (
     <>
       <PageHeader title="Overview" subtitle="Queues first, then money and growth." />
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {queues.map((q, i) => (
-          <Link key={q.href} href={q.href} className={`group flex items-center justify-between rounded-[28px] p-6 transition-transform hover:-translate-y-0.5 ${i === 0 && q.value > 0 ? "bg-coral-500 text-navy-900" : "bg-cream-100 text-navy-900"}`}>
+          <Link key={q.href} href={q.href} className={`group flex items-center justify-between rounded-[28px] p-6 transition-transform hover:-translate-y-0.5 ${i === 0 && q.value > 0 ?"bg-coral-500 text-navy-900" : "bg-cream-100 text-navy-900"}`}>
             <div>
               <p className="text-sm font-semibold opacity-70">{q.label}</p>
-              <p className="text-5xl font-extrabold tracking-tight">{formatInt(q.value)}</p>
+              <p className="text-4xl font-extrabold sm:text-5xl tracking-tight">{formatInt(q.value)}</p>
               {q.hint && <p className="text-sm opacity-70">{q.hint}</p>}
             </div>
             <span className="flex size-11 items-center justify-center rounded-full bg-navy-900 text-cream-100 transition-transform group-hover:translate-x-1">
@@ -39,13 +39,13 @@ export default function AdminOverview() {
           </Link>
         ))}
       </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard tone="sand" label="Platform revenue" value={data.platform_revenue} format="naira" />
         <StatCard index={1} tone="sand" label="Deposits" value={data.total_deposits} format="naira" />
         <StatCard index={2} tone="sand" label="Creator earnings" value={data.total_creator_earnings} format="naira" />
         <StatCard index={3} tone="sand" label="Paid out" value={data.total_withdrawals} format="naira" />
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <SectionHeader title="Revenue, last 30 days" />
           <TrendChart data={data.revenue_chart} label="Revenue" format={formatNairaCompact} />

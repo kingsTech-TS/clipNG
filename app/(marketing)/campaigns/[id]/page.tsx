@@ -33,7 +33,7 @@ async function CampaignDetail({ params }: { params: Promise<{ id: string }> }) {
   const spent = c.budget > 0 ? Math.min(1, Math.max(0, 1 - c.remaining_budget / c.budget)) : 0;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <div className="flex flex-col gap-6">
         <div className="relative h-56 overflow-hidden rounded-[28px] bg-navy-800 sm:h-72">
           {c.cover_image ? (
@@ -87,7 +87,7 @@ async function CampaignDetail({ params }: { params: Promise<{ id: string }> }) {
       <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-[28px] bg-coral-500 p-6 text-navy-900">
           <p className="text-sm font-bold opacity-75">Payout</p>
-          <p className="mt-1 text-5xl font-extrabold tracking-tight tabular">{formatNairaWhole(c.payout_per_1000_views)}</p>
+          <p className="mt-1 text-4xl font-extrabold sm:text-5xl tracking-tight tabular">{formatNairaWhole(c.payout_per_1000_views)}</p>
           <p className="text-sm font-semibold opacity-75">per 1,000 verified views</p>
           <div className="mt-6">
             <CampaignActions campaignId={c.id} advertiserId={c.advertiser_id} status={c.status} />
@@ -132,7 +132,7 @@ function Fact({ label, value, sub }: { label: string; value: React.ReactNode; su
 
 function DetailSkeleton() {
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <div className="flex flex-col gap-4">
         <Skeleton className="h-72" />
         <Skeleton className="h-12 w-3/4 rounded-full" />

@@ -46,9 +46,9 @@ async function LiveNumbers() {
   ];
   return (
     <section aria-label="clipNG in numbers" className="mx-auto max-w-6xl px-6">
-      <div className="grid gap-3 rounded-[28px] bg-navy-800 p-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-[28px] bg-navy-800 p-3 sm:grid-cols-3">
         {stats.map((s, i) => (
-          <div key={s.label} className={`rounded-[22px] px-6 py-5 ${i === 0 ? "bg-coral-500 text-navy-900" : "bg-white/[0.04]"}`}>
+          <div key={s.label} className={`rounded-[22px] px-6 py-5 ${i === 0 ?"bg-coral-500 text-navy-900" : "bg-white/[0.04]"}`}>
             <p className="text-5xl font-extrabold tracking-tight tabular">{s.value}</p>
             <p className="mt-1 text-sm font-semibold opacity-75">{s.label}</p>
           </div>
@@ -103,7 +103,7 @@ async function TrendingBoard() {
           {trending.map((c, i) => (
             <li key={c.id}>
               <Link href={`/campaigns/${c.id}`} className="flex items-center gap-4 rounded-full bg-navy-900/[0.05] p-2 pr-5 transition-colors hover:bg-navy-900/10">
-                <span className={`flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${i === 0 ? "bg-coral-500" : "bg-navy-900 text-cream-100"}`}>
+                <span className={`flex size-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${i === 0 ?"bg-coral-500" : "bg-navy-900 text-cream-100"}`}>
                   #{i + 1}
                 </span>
                 <span className="min-w-0 flex-1">

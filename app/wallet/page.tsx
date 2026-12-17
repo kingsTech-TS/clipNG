@@ -38,7 +38,7 @@ export default function WalletPage() {
       ) : wallet.error ? (
         <ErrorState error={wallet.error} onRetry={() => wallet.refetch()} />
       ) : (
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <StatCard big tone="coral" className="md:col-span-1 md:row-span-2" label="Available" value={wallet.data.available_balance} format="naira" icon={<WalletIcon size={18} />} />
           {creator ? (
             <>
@@ -83,7 +83,7 @@ function CreatorPayouts() {
   const recipient = useRecipient();
   const withdrawals = useWithdrawals();
   return (
-    <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1.5fr]">
+    <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
       <Card tone="sand" className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold opacity-70">Payout account</p>

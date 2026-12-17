@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/format";
 import { Button } from "./button";
-import { Field, Input } from "./form";
+import { Field, PasswordInput } from "./form";
 import { XIcon } from "./icons";
 
 /**
@@ -135,7 +135,7 @@ export function ConfirmPasswordModal({
       >
         <div className="text-sm opacity-80">{description}</div>
         <Field label="Your password" hint="Required for this action. It is sent once and not stored.">
-          {(p) => <Input {...p} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />}
+          {(p) => <PasswordInput {...p} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />}
         </Field>
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={close}>
