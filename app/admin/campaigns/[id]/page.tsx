@@ -19,7 +19,7 @@ import type { Campaign } from "@/lib/api/types";
 import { PLATFORM_LABEL, type Platform } from "@/lib/constants";
 import { formatDate, formatDateTime, formatInt } from "@/lib/format";
 import { formatNaira, formatNairaWhole } from "@/lib/money";
-import { humanize } from "@/lib/status";
+import { awaitingLaunch, humanize, needsReview } from "@/lib/status";
 
 type Detail = Campaign & { escrow_balance?: number };
 type Asset = Campaign["campaign_assets"][number];
@@ -77,7 +77,7 @@ export default function AdminCampaignDetail() {
             {!["completed", "cancelled"].includes(c.status) && (
               <Button size="sm" variant="ghost" onClick={() => setAction("cancel")}>Cancel campaign</Button>
             )}
-            {c.status === "pending_review" && (
+            {needsReview(c) && (
               <>
                 <Button size="sm" variant="ghost" onClick={() => setAction("reject")}>Reject</Button>
                 <Button size="sm" onClick={() => setAction("approve")}>Approve</Button>
@@ -108,6 +108,14 @@ export default function AdminCampaignDetail() {
               {c.featured && <span className="rounded-full bg-coral-500 px-2.5 py-1 text-xs font-bold text-navy-900">Featured</span>}
             </div>
           </div>
+
+          {awaitingLaunch(c) && (
+            <Card tone="sand">
+              <p className="text-sm">
+                <strong>Approved.</strong> It goes live automatically once the brand has funded the full budget ({formatNaira(c.funded_amount ?? 0)} of {formatNaira(c.budget)} so far) and the start date ({formatDate(c.start_date)}) has passed.
+              </p>
+            </Card>
+          )}
 
           <Card>
             <SectionHeader title="Description" />

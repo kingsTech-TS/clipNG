@@ -16,9 +16,11 @@ import { useAdminList } from "@/lib/api/hooks";
 import type { Campaign } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { formatNaira, formatNairaWhole } from "@/lib/money";
+import { needsReview } from "@/lib/status";
 
 const TABS = [
   { value: "pending_review", label: "To review" },
+  { value: "awaiting_launch", label: "Approved, not live" },
   { value: "active", label: "Active" },
   { value: "paused", label: "Paused" },
   { value: "draft", label: "Drafts" },
@@ -29,9 +31,25 @@ const TABS = [
 type Tab = (typeof TABS)[number]["value"];
 type Action = { kind: "approve" | "reject" | "cancel"; c: Campaign };
 
+/**
+ * An approved campaign keeps status pending_review until it is funded and its start date arrives,
+ * so the review queue must also filter on approval_status or approved campaigns show up again
+ * and a second approve gets a 409.
+ */
+const TAB_QUERY: Record<Tab, { status: string; approval_status?: string }> = {
+  pending_review: { status: "pending_review", approval_status: "pending" },
+  awaiting_launch: { status: "pending_review", approval_status: "approved" },
+  active: { status: "active" },
+  paused: { status: "paused" },
+  draft: { status: "draft" },
+  rejected: { status: "rejected" },
+  completed: { status: "completed" },
+  cancelled: { status: "cancelled" },
+};
+
 export default function AdminCampaigns() {
   const [tab, setTab] = useState<Tab>("pending_review");
-  const { data, error, isPending, refetch } = useAdminList("campaigns", { status: tab });
+  const { data, error, isPending, refetch } = useAdminList("campaigns", TAB_QUERY[tab]);
   const [action, setAction] = useState<Action | null>(null);
   const qc = useQueryClient();
   const toast = useToast();
@@ -66,9 +84,13 @@ export default function AdminCampaigns() {
               </div>
               <PlatformStack platforms={c.target_platforms ?? []} />
               {c.featured && <span className="rounded-full bg-coral-500 px-2.5 py-1 text-xs font-bold">Featured</span>}
-              <StatusBadge kind="campaign" value={c.status} />
+              {c.status === "pending_review" && c.approval_status === "approved" ? (
+                <span className="rounded-full bg-navy-900/[0.07] px-2.5 py-1 text-xs font-bold">Approved · awaiting funding/start</span>
+              ) : (
+                <StatusBadge kind="campaign" value={c.status} />
+              )}
               <div className="flex gap-2">
-                {c.status === "pending_review" ? (
+                {needsReview(c) ? (
                   <>
                     <ButtonLink href={`/admin/campaigns/${c.id}`} size="sm" variant="secondary" className="ring-1 ring-navy-900/15">Review</ButtonLink>
                     <Button size="sm" variant="ghost" onClick={() => setAction({ kind: "reject", c })}>Reject</Button>

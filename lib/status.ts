@@ -94,3 +94,14 @@ export function humanize(value: string): string {
   const s = value.replace(/_/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+/**
+ * A campaign waiting for an admin decision. Approved campaigns keep status pending_review until
+ * they are funded and their start date arrives, so status alone is not enough.
+ */
+export const needsReview = (c: { status: string; approval_status?: string | null }) =>
+  c.status === "pending_review" && c.approval_status === "pending";
+
+/** Approved by an admin but not live yet (waiting for funding or the start date). */
+export const awaitingLaunch = (c: { status: string; approval_status?: string | null }) =>
+  c.status === "pending_review" && c.approval_status === "approved";
