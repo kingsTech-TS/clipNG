@@ -50,7 +50,7 @@ export function CampaignActions({ campaignId, advertiserId, status }: { campaign
 
   if (!isCreator) {
     return (
-      <ButtonLink href={`/admin/campaigns?focus=${campaignId}`} size="lg" variant="secondary" className="w-full">
+      <ButtonLink href={`/admin/campaigns/${campaignId}`} size="lg" variant="secondary" className="w-full">
         Open in admin
       </ButtonLink>
     );
