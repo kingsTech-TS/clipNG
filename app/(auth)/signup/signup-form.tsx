@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -115,6 +116,11 @@ export function SignupForm() {
       <Button type="submit" size="lg" loading={busy} disabled={form.password !== form.confirm_password}>
         Create account
       </Button>
+      <p className="text-center text-xs opacity-70">
+        By creating an account you agree to our{" "}
+        <Link href="/terms" target="_blank" className="font-semibold underline">Terms of Service</Link> and{" "}
+        <Link href="/privacy" target="_blank" className="font-semibold underline">Privacy Policy</Link>, and confirm you are 18 or older.
+      </p>
     </form>
   );
 }

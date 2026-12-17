@@ -43,7 +43,13 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
         </div>
-        <p className="pb-10 text-center text-xs text-cream-100/40">© clipNG. Payments in naira via Paystack.</p>
+        <div className="flex flex-col items-center gap-2 pb-10 text-xs text-cream-100/40">
+          <nav aria-label="Legal" className="flex gap-4">
+            <Link href="/terms" className="hover:text-cream-100">Terms of Service</Link>
+            <Link href="/privacy" className="hover:text-cream-100">Privacy Policy</Link>
+          </nav>
+          <p>© clipNG. Payments in naira via Paystack.</p>
+        </div>
       </footer>
     </>
   );
