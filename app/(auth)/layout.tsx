@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { Logo } from "@/components/ui/brand";
+import { Blob } from "@/components/ui/feedback";
+
+export default function AuthLayout({ children }: LayoutProps<"/">) {
+  return (
+    <div className="grid min-h-dvh lg:grid-cols-[1fr_1.1fr]">
+      <div className="flex flex-col px-5 py-6 sm:px-10">
+        <Link href="/" className="self-start">
+          <Logo />
+        </Link>
+        <main id="main" className="flex flex-1 items-center justify-center py-10">
+          <div className="w-full max-w-md">{children}</div>
+        </main>
+      </div>
+      <div aria-hidden="true" className="relative hidden overflow-hidden bg-coral-500 lg:block">
+        <Blob className="absolute -left-24 top-10 size-[520px] text-coral-300" />
+        <Blob className="absolute -bottom-32 -right-20 size-[480px] text-navy-900/25" />
+        <div className="relative flex h-full flex-col justify-end gap-6 p-14 text-navy-900">
+          <div className="w-72 rotate-[-4deg] rounded-[28px] bg-cream-100 p-6 shadow-2xl">
+            <p className="text-sm font-semibold opacity-60">Available to withdraw</p>
+            <p className="mt-2 text-5xl font-extrabold tracking-tight">₦48,500</p>
+            <div className="mt-5 h-3 overflow-hidden rounded-full bg-navy-900/10">
+              <div className="h-full w-3/4 rounded-full bg-navy-900" />
+            </div>
+          </div>
+          <p className="max-w-md text-4xl font-extrabold leading-tight tracking-tight">Your views are worth money. Let&apos;s get you paid.</p>
+        </div>
+      </div>
+    </div>
+  );
+}

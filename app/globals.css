@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * clipNG design tokens (implement.md §2.2).
+ * 60 % Navy background, 30 % Cream surfaces, 10 % Coral accents. Every other shade is a tint of
+ * those three, so the patchwork of card colours from the reference image stays on-brand.
+ */
+@theme {
+  --color-navy-950: #0c1528;
+  --color-navy-900: #14213d;
+  --color-navy-800: #1d2d52;
+  --color-navy-700: #2a3d68;
+  --color-navy-500: #52628a;
+  --color-navy-300: #8e9ab5;
+
+  --color-cream-50: #fbf8f8;
+  --color-cream-100: #f4eded;
+  --color-cream-200: #e9dede;
+  --color-cream-300: #d9caca;
+
+  --color-coral-100: #ffe4e0;
+  --color-coral-300: #ffa89e;
+  --color-coral-500: #ff6b5b;
+  --color-coral-700: #d94a3b;
+
+  --radius-card: 28px;
+  --radius-tile: 20px;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-navy-900);
+  color: var(--color-cream-100);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers never jitter while counting. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-coral-500);
+  color: var(--color-navy-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral-500);
+  outline-offset: 2px;
+}
+
+/* Thin, quiet scrollbars for horizontal rails. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shimmer for skeletons and loading labels. */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.12) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 6s var(--ease-out-soft) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .animate-float {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,0 +1,120 @@
+"use client";
+
+import { motion } from "motion/react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Field, Input, PasswordChecklist } from "@/components/ui/form";
+import { CheckIcon } from "@/components/ui/icons";
+import { api } from "@/lib/api/client";
+import { ApiError, errorMessage } from "@/lib/api/errors";
+import { cn } from "@/lib/format";
+
+type Role = "creator" | "advertiser";
+
+const ROLES: { value: Role; title: string; body: string }[] = [
+  { value: "creator", title: "I'm a creator", body: "Post about brands and earn per verified view." },
+  { value: "advertiser", title: "I'm a brand", body: "Fund campaigns and pay only for real reach." },
+];
+
+export function SignupForm() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const initialRole: Role = params.get("role") === "advertiser" ? "advertiser" : "creator";
+  const [role, setRole] = useState<Role>(initialRole);
+  const [form, setForm] = useState({ full_name: "", email: "", username: "", password: "", confirm_password: "", company_name: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  return (
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setError(null);
+        setFieldErrors({});
+        try {
+          await api("/auth/register", {
+            method: "POST",
+            anonymous: true,
+            body: {
+              full_name: form.full_name.trim(),
+              email: form.email.trim(),
+              username: form.username.trim(),
+              password: form.password,
+              confirm_password: form.confirm_password,
+              role,
+              ...(role === "advertiser" && form.company_name.trim() ? { company_name: form.company_name.trim() } : {}),
+            },
+          });
+          router.push(`/verify-email?email=${encodeURIComponent(form.email.trim())}&new=1`);
+        } catch (err) {
+          if (err instanceof ApiError) setFieldErrors(err.fieldErrors);
+          setError(errorMessage(err));
+          setBusy(false);
+        }
+      }}
+    >
+      <fieldset className="grid grid-cols-2 gap-3">
+        <legend className="sr-only">Account type</legend>
+        {ROLES.map((r) => {
+          const active = role === r.value;
+          return (
+            <label
+              key={r.value}
+              className={cn(
+                "relative cursor-pointer rounded-[22px] p-4 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-coral-500",
+                active ? "bg-cream-100 text-navy-900" : "bg-white/[0.06] hover:bg-white/10",
+              )}
+            >
+              <input type="radio" name="role" value={r.value} checked={active} onChange={() => setRole(r.value)} className="sr-only" />
+              {active && (
+                <motion.span layoutId="role-check" className="absolute right-3 top-3 flex size-6 items-center justify-center rounded-full bg-coral-500 text-navy-900">
+                  <CheckIcon size={14} />
+                </motion.span>
+              )}
+              <span className="block pr-6 font-extrabold">{r.title}</span>
+              <span className="mt-1 block text-xs opacity-70">{r.body}</span>
+            </label>
+          );
+        })}
+      </fieldset>
+
+      {error && (
+        <p role="alert" className="rounded-[18px] bg-coral-500 px-4 py-3 text-sm font-semibold text-navy-900">
+          {error}
+        </p>
+      )}
+
+      <Field label="Full name" error={fieldErrors.full_name} hint="Use the name on your bank account; payouts must match it.">
+        {(p) => <Input {...p} autoComplete="name" required minLength={2} maxLength={100} value={form.full_name} onChange={set("full_name")} />}
+      </Field>
+      {role === "advertiser" && (
+        <Field label="Company name" error={fieldErrors.company_name}>
+          {(p) => <Input {...p} autoComplete="organization" maxLength={150} value={form.company_name} onChange={set("company_name")} />}
+        </Field>
+      )}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Email" error={fieldErrors.email}>
+          {(p) => <Input {...p} type="email" autoComplete="email" required value={form.email} onChange={set("email")} />}
+        </Field>
+        <Field label="Username" error={fieldErrors.username} hint="3–30 letters, numbers, _ or .">
+          {(p) => <Input {...p} autoComplete="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9_.]+" value={form.username} onChange={set("username")} />}
+        </Field>
+      </div>
+      <Field label="Password" error={fieldErrors.password}>
+        {(p) => <Input {...p} type="password" autoComplete="new-password" required value={form.password} onChange={set("password")} />}
+      </Field>
+      <PasswordChecklist password={form.password} />
+      <Field label="Confirm password" error={fieldErrors.confirm_password ?? (form.confirm_password && form.confirm_password !== form.password ? "Passwords don't match" : undefined)}>
+        {(p) => <Input {...p} type="password" autoComplete="new-password" required value={form.confirm_password} onChange={set("confirm_password")} />}
+      </Field>
+      <Button type="submit" size="lg" loading={busy} disabled={form.password !== form.confirm_password}>
+        Create account
+      </Button>
+    </form>
+  );
+}
