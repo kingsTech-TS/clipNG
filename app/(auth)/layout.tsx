@@ -4,13 +4,18 @@ import { Blob } from "@/components/ui/feedback";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="grid min-h-dvh grid-cols-1 bg-cream-50 text-navy-900 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:bg-transparent lg:text-cream-100">
-      <div className="flex flex-col lg:px-10 lg:py-6">
+    <div className="grid min-h-dvh grid-cols-1 bg-cream-50 text-navy-900 sm:bg-cream-200 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:bg-transparent lg:text-cream-100">
+      <div className="relative flex flex-col overflow-hidden lg:overflow-visible lg:px-10 lg:py-6">
+        {/* Soft shapes behind the floating card on tablets. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block lg:hidden">
+          <span className="absolute -right-40 -top-40 size-[520px] rounded-full bg-cream-100/80" />
+          <span className="absolute -bottom-48 -left-48 size-[560px] rounded-full bg-cream-100/80" />
+        </div>
         <Link href="/" className="hidden self-start lg:block">
           <Logo />
         </Link>
-        <main id="main" className="flex flex-1 justify-center pb-10 lg:items-center lg:py-10">
-          <div className="w-full max-w-md">{children}</div>
+        <main id="main" className="relative flex flex-1 justify-center sm:items-center sm:px-6 sm:py-12 lg:px-0 lg:py-10">
+          <div className="w-full sm:max-w-[460px] lg:max-w-md">{children}</div>
         </main>
       </div>
       <div aria-hidden="true" className="relative hidden overflow-hidden bg-coral-500 lg:block">

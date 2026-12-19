@@ -1,86 +1,57 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/ui/brand";
-import { Blob } from "@/components/ui/feedback";
-import { ArrowLeftIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/format";
 
-/** Extra classes for auth form fields: filled, borderless-looking inputs on the light mobile screen. */
-export const AUTH_FIELD = "max-lg:bg-cream-100";
-/** Labels are visually hidden on mobile (placeholders + icons carry the meaning), kept for screen readers. */
+/** Mobile/tablet: filled pill inputs, no border until focused or invalid. */
+export const AUTH_FIELD =
+  "max-lg:h-14 max-lg:rounded-full max-lg:bg-cream-100 max-lg:pl-6 max-lg:ring-0 max-lg:focus:ring-2 max-lg:aria-[invalid=true]:ring-2";
+/** Labels are visually hidden below lg (placeholders carry the meaning), kept for screen readers. */
 export const AUTH_LABEL = "max-lg:sr-only";
+/** Mobile/tablet: dark pill submit button. */
+export const AUTH_BUTTON = "w-full max-lg:bg-navy-950 max-lg:text-cream-100 max-lg:hover:bg-navy-800 max-lg:active:bg-navy-950";
 
 /**
- * Shared frame for auth pages. On mobile it is a light, centred screen with either a dark wavy hero
- * holding the logo (`hero`) or a back button (`back`); on desktop it keeps the dark split layout.
+ * Shared frame for auth pages.
+ * - Phones: full screen. Coral header with the title, then a white sheet with rounded top corners rising over it.
+ * - Tablets (sm–lg): the same thing as a floating rounded card, centred on a sand background.
+ * - Desktop (lg+): plain content in the dark split layout.
  */
-export function AuthScreen({
-  variant = "back",
-  title,
-  subtitle,
-  footer,
-  children,
-}: {
-  variant?: "hero" | "back";
-  title?: ReactNode;
-  subtitle?: ReactNode;
-  footer?: ReactNode;
-  children: ReactNode;
-}) {
+export function AuthScreen({ title, subtitle, footer, children }: { title?: ReactNode; subtitle?: ReactNode; footer?: ReactNode; children: ReactNode }) {
   return (
-    <>
-      {variant === "hero" ? <MobileHero /> : <MobileTopBar />}
-      <div className="px-6 lg:px-0">
-        {title && <h1 className="text-center text-3xl font-extrabold tracking-tight lg:text-left lg:text-4xl">{title}</h1>}
-        {subtitle && <p className="mb-8 mt-2 text-center text-navy-500 lg:text-left lg:text-cream-100/70">{subtitle}</p>}
+    <div className="flex min-h-dvh flex-col bg-cream-50 sm:min-h-0 sm:overflow-hidden sm:rounded-[40px] sm:shadow-[0_30px_80px_-30px_rgb(12_21_40/0.45)] lg:overflow-visible lg:rounded-none lg:bg-transparent lg:shadow-none">
+      <header className="relative overflow-hidden bg-coral-500 px-6 pb-[4.5rem] pt-[4.5rem] text-center text-navy-950 sm:pb-20 sm:pt-20 lg:hidden">
+        <span aria-hidden="true" className="absolute -left-20 top-24 size-36 rounded-full bg-cream-200" />
+        <span aria-hidden="true" className="absolute -bottom-10 -right-16 size-36 rounded-full bg-navy-800" />
+        <span aria-hidden="true" className="absolute right-8 top-7 size-5 rounded-full bg-coral-300" />
+        <Link
+          href="/"
+          aria-label="Back to home"
+          className="absolute left-4 top-4 flex size-10 items-center justify-center rounded-full bg-navy-950/10 text-lg font-bold transition-colors hover:bg-navy-950/20"
+        >
+          <span aria-hidden="true">←</span>
+        </Link>
+        {title && <h1 className="relative mx-auto max-w-[13ch] text-[2rem] font-extrabold leading-[1.1] tracking-tight min-[380px]:text-4xl">{title}</h1>}
+        {subtitle && <p className="relative mx-auto mt-2 max-w-[30ch] text-sm font-semibold text-navy-950/75">{subtitle}</p>}
+      </header>
+
+      <div className="relative -mt-9 flex-1 rounded-t-[36px] bg-cream-50 px-5 pb-10 pt-8 min-[380px]:px-6 sm:px-9 sm:pb-9 lg:mt-0 lg:rounded-none lg:bg-transparent lg:p-0">
+        {title && <h1 className="hidden text-4xl font-extrabold tracking-tight lg:block">{title}</h1>}
+        {subtitle && <p className="mb-8 mt-2 hidden text-cream-100/70 lg:block">{subtitle}</p>}
         {children}
-        {footer && <p className="mt-8 text-center text-sm text-navy-500 lg:text-cream-100/70">{footer}</p>}
+        {footer && <p className="mt-7 text-center text-[15px] text-navy-900 lg:mt-8 lg:text-sm lg:text-cream-100/70">{footer}</p>}
       </div>
-    </>
+    </div>
   );
 }
 
-/** Footer link styled for both themes. */
+/** Footer link: underlined navy on the light mobile card, coral on desktop. */
 export function AuthLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cn("font-bold text-coral-700 underline-offset-2 hover:underline lg:text-coral-500", className)}>
+    <Link
+      href={href}
+      className={cn("font-semibold text-navy-950 underline decoration-navy-950/40 underline-offset-4 hover:decoration-navy-950 lg:font-bold lg:text-coral-500 lg:no-underline lg:hover:underline", className)}
+    >
       {children}
     </Link>
-  );
-}
-
-function MobileHero() {
-  return (
-    <div className="relative mb-8 h-64 overflow-hidden bg-navy-900 sm:mt-6 sm:rounded-[32px] lg:hidden">
-      <Blob className="absolute -left-20 -top-16 size-72 text-coral-500/80" />
-      <Blob className="absolute -right-24 top-6 size-72 text-navy-700" />
-      <Blob className="absolute left-1/3 top-24 size-40 text-coral-300/50" />
-      <div className="relative flex h-full items-start justify-center pt-20">
-        <Link href="/" aria-label="Home">
-          <Logo className="text-4xl" />
-        </Link>
-      </div>
-      <svg aria-hidden="true" viewBox="0 0 400 80" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-20 w-full text-cream-50">
-        <path d="M0 72 C 130 96, 250 8, 400 0 V 80 H 0 Z" fill="currentColor" />
-      </svg>
-    </div>
-  );
-}
-
-function MobileTopBar() {
-  return (
-    <div className="flex items-center justify-between px-5 pb-8 pt-5 lg:hidden">
-      <Link
-        href="/"
-        aria-label="Back to home"
-        className="flex size-10 items-center justify-center rounded-full bg-cream-100 text-navy-900 transition-colors hover:bg-cream-200"
-      >
-        <ArrowLeftIcon size={18} />
-      </Link>
-      <Link href="/" aria-label="Home">
-        <Logo tone="dark" className="text-xl" />
-      </Link>
-      <span className="size-10" aria-hidden="true" />
-    </div>
   );
 }

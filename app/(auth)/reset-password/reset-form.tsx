@@ -5,8 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { AUTH_FIELD, AUTH_LABEL } from "@/components/auth/auth-screen";
-import { LockIcon } from "@/components/ui/icons";
+import { AUTH_BUTTON, AUTH_FIELD, AUTH_LABEL } from "@/components/auth/auth-screen";
 import { Field, PasswordChecklist, PasswordInput } from "@/components/ui/form";
 import { api } from "@/lib/api/client";
 import { ApiError, errorMessage } from "@/lib/api/errors";
@@ -74,13 +73,13 @@ export function ResetForm() {
         </p>
       )}
       <Field label="New password" labelClassName={AUTH_LABEL} error={fieldErrors.new_password}>
-        {(p) => <PasswordInput {...p} icon={<LockIcon size={18} />} placeholder="New password" className={AUTH_FIELD} autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
+        {(p) => <PasswordInput {...p} placeholder="New password" className={AUTH_FIELD} autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
       </Field>
       <PasswordChecklist password={password} />
       <Field label="Confirm new password" labelClassName={AUTH_LABEL} error={fieldErrors.confirm_password ?? (confirm && confirm !== password ? "Passwords don't match" : undefined)}>
-        {(p) => <PasswordInput {...p} icon={<LockIcon size={18} />} placeholder="Confirm new password" className={AUTH_FIELD} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
+        {(p) => <PasswordInput {...p} placeholder="Confirm new password" className={AUTH_FIELD} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}
       </Field>
-      <Button type="submit" size="lg" loading={busy} disabled={password !== confirm}>
+      <Button type="submit" size="lg" loading={busy} disabled={password !== confirm} className={AUTH_BUTTON}>
         Save new password
       </Button>
     </form>

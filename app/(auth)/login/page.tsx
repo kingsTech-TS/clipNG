@@ -8,7 +8,6 @@ export const metadata: Metadata = { title: "Log in" };
 export default function LoginPage() {
   return (
     <AuthScreen
-      variant="hero"
       title="Welcome back"
       subtitle="Log in to see your campaigns and earnings."
       footer={

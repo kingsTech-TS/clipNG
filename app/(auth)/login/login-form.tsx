@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { AUTH_FIELD, AUTH_LABEL } from "@/components/auth/auth-screen";
-import { LockIcon, MailIcon } from "@/components/ui/icons";
+import { AUTH_BUTTON, AUTH_FIELD, AUTH_LABEL } from "@/components/auth/auth-screen";
 import { Field, Input, PasswordInput } from "@/components/ui/form";
 import { ApiError, errorMessage } from "@/lib/api/errors";
 import { homeFor, useAuth } from "@/lib/auth/auth-provider";
@@ -49,17 +48,17 @@ export function LoginForm() {
         </p>
       )}
       <Field label="Email" labelClassName={AUTH_LABEL} error={fieldErrors.email}>
-        {(p) => <Input {...p} icon={<MailIcon size={18} />} placeholder="Email address" className={AUTH_FIELD} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
+        {(p) => <Input {...p} placeholder="Email address" className={AUTH_FIELD} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
       </Field>
       <Field label="Password" labelClassName={AUTH_LABEL} error={fieldErrors.password}>
-        {(p) => <PasswordInput {...p} icon={<LockIcon size={18} />} placeholder="Password" className={AUTH_FIELD} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
+        {(p) => <PasswordInput {...p} placeholder="Password" className={AUTH_FIELD} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
       </Field>
       <div className="flex justify-end">
         <Link href="/forgot-password" className="text-sm font-semibold text-navy-700 hover:text-navy-900 lg:text-cream-100/70 lg:hover:text-cream-100">
           Forgot password?
         </Link>
       </div>
-      <Button type="submit" size="lg" loading={busy} className="mt-4 lg:mt-0">
+      <Button type="submit" size="lg" loading={busy} className={`mt-2 lg:mt-0 ${AUTH_BUTTON}`}>
         Log in
       </Button>
     </form>
