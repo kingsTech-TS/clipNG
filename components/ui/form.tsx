@@ -37,21 +37,37 @@ export function Field({ label, error, hint, children, className, labelClassName 
   );
 }
 
-export function Input({ className, ...rest }: ComponentProps<"input">) {
-  return <input className={cn(fieldBase, "h-12", className)} {...rest} />;
+/** Decorative leading icon inside a field. */
+function FieldIcon({ icon }: { icon: ReactNode }) {
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 flex -translate-y-1/2 text-navy-500">
+      {icon}
+    </span>
+  );
+}
+
+export function Input({ className, icon, ...rest }: ComponentProps<"input"> & { icon?: ReactNode }) {
+  if (!icon) return <input className={cn(fieldBase, "h-12", className)} {...rest} />;
+  return (
+    <div className="relative">
+      <FieldIcon icon={icon} />
+      <input className={cn(fieldBase, "h-12 pl-11", className)} {...rest} />
+    </div>
+  );
 }
 
 /** Password field with a show/hide toggle. The toggle keeps focus in the form and is announced to screen readers. */
-export function PasswordInput({ className, ...rest }: Omit<ComponentProps<"input">, "type">) {
+export function PasswordInput({ className, icon, ...rest }: Omit<ComponentProps<"input">, "type"> & { icon?: ReactNode }) {
   const [visible, setVisible] = useState(false);
   return (
     <div className="relative">
+      {icon && <FieldIcon icon={icon} />}
       <input
         type={visible ? "text" : "password"}
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
-        className={cn(fieldBase, "h-12 pr-12", className)}
+        className={cn(fieldBase, "h-12 pr-12", icon ? "pl-11" : null, className)}
         {...rest}
       />
       <button

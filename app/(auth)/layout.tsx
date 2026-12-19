@@ -4,12 +4,12 @@ import { Blob } from "@/components/ui/feedback";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="grid grid-cols-1 min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div className="flex flex-col px-5 py-6 sm:px-10">
-        <Link href="/" className="self-start">
+    <div className="grid min-h-dvh grid-cols-1 bg-cream-50 text-navy-900 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:bg-transparent lg:text-cream-100">
+      <div className="flex flex-col lg:px-10 lg:py-6">
+        <Link href="/" className="hidden self-start lg:block">
           <Logo />
         </Link>
-        <main id="main" className="flex flex-1 items-center justify-center py-10">
+        <main id="main" className="flex flex-1 justify-center pb-10 lg:items-center lg:py-10">
           <div className="w-full max-w-md">{children}</div>
         </main>
       </div>

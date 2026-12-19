@@ -1,15 +1,15 @@
 import Image from "next/image";
 import { cn, initials } from "@/lib/format";
 
-/** Wordmark until a logo exists: "clip" in Cream + "NG" in Coral (implement.md §7). */
+/** Wordmark: "clipit" in Cream (Navy on light) + "good" in Coral. */
 export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   return (
-    <span className={cn("inline-flex items-baseline text-2xl font-extrabold tracking-tight", className)} aria-label="clipNG">
+    <span className={cn("inline-flex items-baseline text-2xl font-extrabold tracking-tight", className)} aria-label="clipitgood">
       <span aria-hidden="true" className={tone === "light" ? "text-cream-100" : "text-navy-900"}>
-        clip
+        clipit
       </span>
       <span aria-hidden="true" className="text-coral-500">
-        NG
+        good
       </span>
     </span>
   );

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { AUTH_FIELD, AUTH_LABEL } from "@/components/auth/auth-screen";
+import { MailIcon } from "@/components/ui/icons";
 import { Field, Input } from "@/components/ui/form";
 import { api } from "@/lib/api/client";
 import { errorMessage } from "@/lib/api/errors";
@@ -46,8 +48,8 @@ export function ForgotForm() {
           {error}
         </p>
       )}
-      <Field label="Email">
-        {(p) => <Input {...p} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
+      <Field label="Email" labelClassName={AUTH_LABEL}>
+        {(p) => <Input {...p} icon={<MailIcon size={18} />} placeholder="Email address" className={AUTH_FIELD} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
       </Field>
       <Button type="submit" size="lg" loading={busy}>
         Send reset link

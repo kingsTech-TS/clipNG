@@ -51,16 +51,16 @@ function ConsumeToken({ token }: { token: string }) {
   if (state === "error") {
     return (
       <>
-        <h1 className="text-4xl font-extrabold tracking-tight">That link didn&apos;t work</h1>
-        <p className="mb-8 mt-2 text-cream-100/70">{error}</p>
+        <h1 className="text-center text-3xl font-extrabold tracking-tight lg:text-left lg:text-4xl">That link didn&apos;t work</h1>
+        <p className="mb-8 mt-2 text-center text-navy-500 lg:text-left lg:text-cream-100/70">{error}</p>
         <Resend initialEmail={user?.email ?? ""} embedded />
       </>
     );
   }
   return (
     <>
-      <h1 className="text-4xl font-extrabold tracking-tight">Email verified</h1>
-      <p className="mb-8 mt-2 text-cream-100/70">You&apos;re all set. Time to find your first campaign.</p>
+      <h1 className="text-center text-3xl font-extrabold tracking-tight lg:text-left lg:text-4xl">Email verified</h1>
+      <p className="mb-8 mt-2 text-center text-navy-500 lg:text-left lg:text-cream-100/70">You&apos;re all set. Time to find your first campaign.</p>
       <ButtonLink href={status === "authenticated" ? homeFor(user?.role) : "/login"} size="lg">
         {status === "authenticated" ? "Go to dashboard" : "Log in"}
       </ButtonLink>
@@ -85,15 +85,15 @@ function Resend({ initialEmail, isNew, embedded }: { initialEmail: string; isNew
     <>
       {!embedded && (
         <>
-          <h1 className="text-4xl font-extrabold tracking-tight">{isNew ? "Check your inbox" : "Verify your email"}</h1>
-          <p className="mb-8 mt-2 text-cream-100/70">
+          <h1 className="text-center text-3xl font-extrabold tracking-tight lg:text-left lg:text-4xl">{isNew ? "Check your inbox" : "Verify your email"}</h1>
+          <p className="mb-8 mt-2 text-center text-navy-500 lg:text-left lg:text-cream-100/70">
             {isNew
               ? "We sent a verification link to your email. Open it to activate payouts and campaign applications. You can log in now."
               : "Didn't get the link? Send a fresh one."}
           </p>
         </>
       )}
-      <Card tone="glass">
+      <Card tone="glass" className="max-lg:bg-cream-100 max-lg:text-navy-900 max-lg:ring-0">
         <form
           className="flex flex-col gap-4"
           onSubmit={async (e) => {
@@ -116,7 +116,7 @@ function Resend({ initialEmail, isNew, embedded }: { initialEmail: string; isNew
             {(p) => <Input {...p} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
           </Field>
           {message && (
-            <p role="status" className="text-sm font-semibold text-cream-100">
+            <p role="status" className="text-sm font-semibold text-navy-900 lg:text-cream-100">
               {message}
             </p>
           )}

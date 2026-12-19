@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
+import { AuthLink, AuthScreen } from "@/components/auth/auth-screen";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Log in" };
 
 export default function LoginPage() {
   return (
-    <>
-      <h1 className="text-4xl font-extrabold tracking-tight">Welcome back</h1>
-      <p className="mb-8 mt-2 text-cream-100/70">Log in to see your campaigns and earnings.</p>
+    <AuthScreen
+      variant="hero"
+      title="Welcome back"
+      subtitle="Log in to see your campaigns and earnings."
+      footer={
+        <>
+          New to clipNG? <AuthLink href="/signup">Create an account</AuthLink>
+        </>
+      }
+    >
       <Suspense>
         <LoginForm />
       </Suspense>
-      <p className="mt-8 text-center text-sm text-cream-100/70">
-        New to clipNG?{" "}
-        <Link href="/signup" className="font-bold text-coral-500 hover:underline">
-          Create an account
-        </Link>
-      </p>
-    </>
+    </AuthScreen>
   );
 }
