@@ -8,7 +8,7 @@ import { homeFor, useAuth } from "@/lib/auth/auth-provider";
 import { hasSessionHint } from "@/lib/auth/token-store";
 import { cn, firstName } from "@/lib/format";
 import { Avatar, Logo } from "@/components/ui/brand";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink, IconButton } from "@/components/ui/button";
 import { CommandBar } from "@/components/ui/command-bar";
 import { Skeleton } from "@/components/ui/feedback";
 import { LogoutIcon } from "@/components/ui/icons";
@@ -96,6 +96,10 @@ export function AppShell({ children, allow }: { children: ReactNode; allow: stri
           <div className="ml-auto flex items-center gap-2">
             <CommandBar nav={nav} />
             <NotificationBell />
+            {/* The rail's log-out button is desktop-only; on mobile it lives here. */}
+            <IconButton label="Log out" tone="glass" className="lg:hidden" onClick={() => logout()}>
+              <LogoutIcon />
+            </IconButton>
           </div>
         </header>
 
